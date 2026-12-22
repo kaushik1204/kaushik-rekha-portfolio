@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaushik Rekha — AI/ML & Software Engineering Portfolio</title>
+    <meta
+      name="description"
+      content="Portfolio of Kaushik Rekha, third-year B.Tech AIML student at Anurag University (CGPA: 8.66), Top 10 of 300 teams at ZENITH '26 Hackathon. Seeking AI/ML or Software Engineering internships."
+    />
+    <meta name="theme-color" content="#09090B" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Kaushik Rekha — AI/ML & Software Engineering Portfolio" />
+    <meta
+      property="og:description"
+      content="Third-year B.Tech AIML student at Anurag University building ML and full-stack projects with Python, Java, React, and Spring Boot."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('kr-theme');
+          var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+          var theme = saved === 'light' || saved === 'dark' ? saved : prefersLight ? 'light' : 'dark';
+          document.documentElement.classList.toggle('dark', theme === 'dark');
+          document.documentElement.dataset.theme = theme;
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#09090B' : '#FAFAFA');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

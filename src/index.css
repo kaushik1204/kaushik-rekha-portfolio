@@ -1,0 +1,223 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg: #fafafa;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-muted: #f4f4f5;
+  --surface-glass: rgba(255, 255, 255, 0.78);
+  --border: rgba(24, 24, 27, 0.1);
+  --border-strong: rgba(24, 24, 27, 0.18);
+  --text: #09090b;
+  --text-secondary: #3f3f46;
+  --muted: #52525b;
+  --accent: #0891b2;
+  --accent-soft: rgba(8, 145, 178, 0.1);
+  --accent-glow: rgba(8, 145, 178, 0.22);
+  --accent-2: #4f46e5;
+  --accent-2-soft: rgba(79, 70, 229, 0.09);
+  --ring: rgba(8, 145, 178, 0.45);
+  --grid-line: rgba(24, 24, 27, 0.045);
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #09090b;
+  --bg-elevated: #111114;
+  --surface: #111114;
+  --surface-muted: #18181b;
+  --surface-glass: rgba(17, 17, 20, 0.76);
+  --border: rgba(255, 255, 255, 0.085);
+  --border-strong: rgba(255, 255, 255, 0.16);
+  --text: #fafafa;
+  --text-secondary: #d4d4d8;
+  --muted: #a1a1aa;
+  --accent: #22d3ee;
+  --accent-soft: rgba(34, 211, 238, 0.1);
+  --accent-glow: rgba(34, 211, 238, 0.2);
+  --accent-2: #818cf8;
+  --accent-2-soft: rgba(129, 140, 248, 0.12);
+  --ring: rgba(34, 211, 238, 0.48);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 16px 36px -18px rgba(0, 0, 0, 0.65);
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    overflow-x: clip;
+    min-height: 100vh;
+    transition: background-color 0.28s ease, color 0.28s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+    letter-spacing: -0.03em;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle architectural grid background */
+.bg-architectural-grid {
+  background-image:
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Surface helpers */
+.surface-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-card);
+}
+
+.surface-glass {
+  background-color: var(--surface-glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Border beam animation (adapted from Magic UI pattern, MIT) */
+@keyframes border-beam-rotate {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes orbit-spin {
+  from {
+    transform: rotate(var(--orbit-start, 0deg)) translateX(var(--orbit-radius, 110px)) rotate(calc(-1 * var(--orbit-start, 0deg)));
+  }
+  to {
+    transform: rotate(calc(var(--orbit-start, 0deg) + 360deg)) translateX(var(--orbit-radius, 110px)) rotate(calc(-1 * (var(--orbit-start, 0deg) + 360deg)));
+  }
+}
+
+.orbit-ring-inner {
+  --orbit-radius: 56px;
+}
+
+.orbit-ring-outer {
+  --orbit-radius: 96px;
+}
+
+@media (min-width: 640px) {
+  .orbit-ring-inner {
+    --orbit-radius: 76px;
+  }
+
+  .orbit-ring-outer {
+    --orbit-radius: 124px;
+  }
+}
+
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.85;
+    transform: scale(1.06);
+  }
+}
+
+.orbit-item {
+  animation: orbit-spin var(--orbit-duration, 24s) linear infinite;
+  will-change: transform;
+}
+
+.orbit-item-reverse {
+  animation: orbit-spin var(--orbit-duration, 30s) linear infinite reverse;
+  will-change: transform;
+}
+
+.orbit-paused .orbit-item,
+.orbit-paused .orbit-item-reverse {
+  animation-play-state: paused;
+}
+
+/* Reduced motion safety net */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .orbit-item,
+  .orbit-item-reverse {
+    animation: none !important;
+    transform: rotate(var(--orbit-start, 0deg)) translateX(var(--orbit-radius, 110px)) rotate(calc(-1 * var(--orbit-start, 0deg))) !important;
+  }
+
+  .border-beam-element,
+  .ambient-pulse {
+    animation: none !important;
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--muted);
+}
+
+/* Hide scrollbars where explicitly requested */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
